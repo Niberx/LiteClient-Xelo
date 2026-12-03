@@ -164,9 +164,6 @@ class GamePackageManager private constructor(private val context: Context, priva
             Log.w(TAG, "APK file does not exist: $apkPath")
             return
         }
-        if (!apkPath.contains("arm") && !apkPath.contains("x86") && !apkPath.contains("base.apk")) {
-            return
-        }
 
         try {
             ZipFile(apkPath).use { zip ->
