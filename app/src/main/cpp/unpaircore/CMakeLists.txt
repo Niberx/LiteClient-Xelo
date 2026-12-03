@@ -11,7 +11,7 @@ add_library(pairipcore SHARED ${UNPAIRCORE_SRC})
 target_include_directories(pairipcore
         PRIVATE
         src
-        ${CMAKE_SOURCE_DIR}/preloader/src
+        ${CMAKE_SOURCE_DIR}/Preloader/src
 )
 
 target_link_libraries(pairipcore
