@@ -112,14 +112,14 @@ class GamePackageManager private constructor(private val context: Context, priva
             } else {
                 Log.w(TAG, "Base APK not found: ${applicationInfo.sourceDir}")
             }
-            applicationInfo.splitSourceDirs?.forEach {
+                        applicationInfo.splitSourceDirs?.forEach {
                 if (File(it).exists()) {
                     apkPaths.add(it)
                 } else {
                     Log.w(TAG, "Split APK not found: $it")
-            apkPaths.forEach { extractFromApk(it, outputDir, getDeviceAbi()) }
                 }
             }
+            apkPaths.forEach { extractFromApk(it, outputDir, getDeviceAbi()) }
         } else {
             val appInfo = packageContext.applicationInfo
             if (File(appInfo.nativeLibraryDir).exists()) {
