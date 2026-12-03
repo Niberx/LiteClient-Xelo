@@ -88,11 +88,14 @@ class GamePackageManager private constructor(private val context: Context, priva
     }
 
     private fun getDeviceAbi(): String {
-        return Build.SUPPORTED_64_BIT_ABIS.firstOrNull {
-            it.contains("arm64-v8a") || it.contains("x86_64")
-        } ?: Build.SUPPORTED_32_BIT_ABIS.firstOrNull {
-            it.contains("armeabi-v7a") || it.contains("x86")
-        } ?: (Build.SUPPORTED_ABIS.firstOrNull() ?: "armeabi-v7a")
+    val processAbis = if (android.os.Process.is64Bit()) {
+        Build.SUPPORTED_64_BIT_ABIS
+    } else {
+        Build.SUPPORTED_32_BIT_ABIS
+    }
+
+    return processAbis.firstOrNull()
+        ?: throw IllegalStateException("No ABI available for this process")
     }
 
     private fun extractLibraries() {
@@ -117,11 +120,6 @@ class GamePackageManager private constructor(private val context: Context, priva
                 }
             }
             apkPaths.forEach { extractFromApk(it, outputDir, getDeviceAbi()) }
-            if (requiredLibs.any { !File(outputDir, it).exists() }) {
-                Log.w(TAG, "Primary ABI ${getDeviceAbi()} libraries missing, trying fallback ABIs")
-                val fallbackAbis = listOf("arm64-v8a", "armeabi-v7a", "x86_64", "x86")
-                fallbackAbis.filter { it != getDeviceAbi() }.forEach { abi ->
-                    apkPaths.forEach { extractFromApk(it, outputDir, abi) }
                 }
             }
         } else {
