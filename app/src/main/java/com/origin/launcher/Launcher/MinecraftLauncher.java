@@ -39,7 +39,15 @@ public class MinecraftLauncher {
         File apkFile = new File(version.versionDir, "base.apk.xelo");
         fakeInfo.sourceDir = apkFile.getAbsolutePath();
         fakeInfo.publicSourceDir = fakeInfo.sourceDir;
-        String systemAbi = abiToSystemLibDir(Build.SUPPORTED_ABIS[0]);
+        String[] processAbis = android.os.Process.is64Bit()
+        ? Build.SUPPORTED_64_BIT_ABIS
+        : Build.SUPPORTED_32_BIT_ABIS;
+
+if (processAbis.length == 0) {
+    throw new IllegalStateException("No ABI available for this process");
+}
+
+String systemAbi = abiToSystemLibDir(processAbis[0]);
         File dstLibDir = new File(context.getDataDir(), "minecraft/" + version.directoryName + "/lib/" + systemAbi);
         fakeInfo.nativeLibraryDir = dstLibDir.getAbsolutePath();
         fakeInfo.packageName = packageName;
