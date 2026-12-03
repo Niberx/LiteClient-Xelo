@@ -117,8 +117,6 @@ class GamePackageManager private constructor(private val context: Context, priva
                     apkPaths.add(it)
                 } else {
                     Log.w(TAG, "Split APK not found: $it")
-                }
-            }
             apkPaths.forEach { extractFromApk(it, outputDir, getDeviceAbi()) }
                 }
             }
