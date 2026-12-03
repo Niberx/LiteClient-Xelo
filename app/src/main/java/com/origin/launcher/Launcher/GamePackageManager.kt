@@ -29,11 +29,14 @@ class GamePackageManager private constructor(private val context: Context, priva
     )
 
     private val requiredLibs = arrayOf(
-        "libc++_shared.so",
-        "libMediaDecoders_Android.so",
-        "libHttpClient.Android.so",
-        "libminecraftpe.so",
-    )
+    "libc++_shared.so",
+    "libMediaDecoders_Android.so",
+    "libminecraftpe.so",
+)
+
+private val optionalLibs = arrayOf(
+    "libHttpClient.Android.so",
+)
 
     private val systemLoadedLibs = arrayOf(
         "libpairipcore.so",
@@ -140,7 +143,7 @@ class GamePackageManager private constructor(private val context: Context, priva
             return
         }
 
-        requiredLibs.forEach { lib ->
+        (requiredLibs + optionalLibs).forEach { lib ->
             val srcFile = File(source, lib)
             val dstFile = File(destDir, lib)
             if (srcFile.exists() && srcFile.length() > 0) {
@@ -168,7 +171,7 @@ class GamePackageManager private constructor(private val context: Context, priva
         try {
             ZipFile(apkPath).use { zip ->
                 val abiPath = "lib/$abi"
-                requiredLibs.forEach { lib ->
+                (requiredLibs + optionalLibs).forEach { lib ->
                     val entry = zip.getEntry("$abiPath/$lib")
                     if (entry == null) {
                         return@forEach
