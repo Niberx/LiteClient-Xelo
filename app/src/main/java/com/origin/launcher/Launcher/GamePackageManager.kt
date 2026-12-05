@@ -293,18 +293,23 @@ private val optionalLibs = arrayOf(
     }
 
     fun loadAllLibraries(excludeLibs: Set<String> = emptySet()) {
-        val allLibs = requiredLibs + systemLoadedLibs
-        allLibs.forEach { lib ->
-            val libName = lib.removePrefix("lib").removeSuffix(".so")
-            if (excludeLibs.contains(libName) || excludeLibs.contains(lib)) {
-                Log.d(TAG, "Skipping excluded library: $libName")
-                return@forEach
+    val allLibs = requiredLibs + systemLoadedLibs
+
+    allLibs.forEach { lib ->
+        val libName = lib.removePrefix("lib").removeSuffix(".so")
+
+        if (excludeLibs.contains(libName) || excludeLibs.contains(lib)) {
+            Log.d(TAG, "Skipping excluded library: $libName")
+            return@forEach
+        }
+
+        if (!loadLibrary(libName)) {
+            if (requiredLibs.contains(lib)) {
+                Log.e(TAG, "Failed to load required library $libName")
+            } else {
+                Log.w(TAG, "Optional library $libName could not be loaded")
             }
-            if (!loadLibrary(libName)) {
-    if (requiredLibs.contains(lib)) {
-        Log.e(TAG, "Failed to load required library $libName")
-    } else {
-        Log.w(TAG, "Optional library $libName could not be loaded")
+        }
     }
 }
             }
