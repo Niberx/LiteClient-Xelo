@@ -311,6 +311,7 @@ private val optionalLibs = arrayOf(
             }
         }
     }
+    }
 
     fun getAssets(): AssetManager = assetManager
 
