@@ -293,7 +293,7 @@ private val optionalLibs = arrayOf(
     }
 
     fun loadAllLibraries(excludeLibs: Set<String> = emptySet()) {
-        val allLibs = requiredLibs + optionalLibs + systemLoadedLibs
+        val allLibs = requiredLibs + systemLoadedLibs
         allLibs.forEach { lib ->
             val libName = lib.removePrefix("lib").removeSuffix(".so")
             if (excludeLibs.contains(libName) || excludeLibs.contains(lib)) {
