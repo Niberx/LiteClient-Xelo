@@ -301,7 +301,12 @@ private val optionalLibs = arrayOf(
                 return@forEach
             }
             if (!loadLibrary(libName)) {
-                Log.e(TAG, "Failed to load required library $libName")
+    if (requiredLibs.contains(lib)) {
+        Log.e(TAG, "Failed to load required library $libName")
+    } else {
+        Log.w(TAG, "Optional library $libName could not be loaded")
+    }
+}
             }
         }
     }
